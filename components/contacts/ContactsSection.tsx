@@ -516,31 +516,31 @@ function ContactCard({
   onClick,
 }: ContactCardProps) {
   const cardClass =
-    "block w-full rounded-[30px] border-none bg-white/95 px-[18px] py-[14px] text-left text-inherit no-underline shadow-[0_18px_50px_rgba(0,0,0,0.065)] backdrop-blur-md";
+  "block min-h-[132px] w-full rounded-[34px] border-none bg-white px-[26px] py-[24px] text-left text-inherit no-underline shadow-[0_22px_60px_rgba(0,0,0,0.07)]";
 
-  const content = (
-    <div className="flex min-h-[64px] items-center gap-4">
-      <div className="flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-full bg-[#f8eee9] text-[#b47e5d]">
-        {icon}
-      </div>
-
-      <div className="min-w-0 flex-1">
-        <p className="m-0 text-[10px] font-extrabold uppercase leading-4 tracking-[0.18em] text-[#b47e5d]">
-          {label}
-        </p>
-
-        <h2 className="mb-0 mt-1 break-words text-[18px] font-bold leading-[1.2] tracking-[-0.035em] text-[#2b2826]">
-          {title}
-        </h2>
-
-        {text && (
-          <div className="mt-1 break-words text-[12px] leading-[1.45] text-[#77716b]">
-            {text}
-          </div>
-        )}
-      </div>
+const content = (
+  <div className="flex min-h-[84px] items-center gap-[20px]">
+    <div className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full bg-[#f8eee9] text-[#b47e5d]">
+      {icon}
     </div>
-  );
+
+    <div className="min-w-0 flex-1">
+      <p className="m-0 text-[11px] font-extrabold uppercase leading-5 tracking-[0.18em] text-[#b47e5d]">
+        {label}
+      </p>
+
+      <h2 className="mb-0 mt-[8px] break-words text-[22px] font-bold leading-[1.25] tracking-[-0.045em] text-[#2b2826]">
+        {title}
+      </h2>
+
+      {text && (
+        <div className="mt-[7px] break-words text-[14px] leading-[1.5] text-[#77716b]">
+          {text}
+        </div>
+      )}
+    </div>
+  </div>
+);
 
   const animation = {
     initial: {

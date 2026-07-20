@@ -32,9 +32,7 @@ const defaultAbout: AboutData = {
 };
 
 export default function AboutSection() {
-  const [about, setAbout] =
-    useState<AboutData>(defaultAbout);
-
+  const [about, setAbout] = useState<AboutData>(defaultAbout);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -55,8 +53,7 @@ export default function AboutSection() {
 
         if (!response.ok || !result.success) {
           throw new Error(
-            result.message ||
-              "Не вдалося завантажити інформацію."
+            result.message || "Не вдалося завантажити інформацію."
           );
         }
 
@@ -97,12 +94,7 @@ export default function AboutSection() {
         id: "about",
         label: "MARY NAILS",
         title: "Про мене",
-        description: [
-          about.title,
-          about.description,
-        ]
-          .filter(Boolean)
-          .join("\n\n"),
+        description: [about.title, about.description].filter(Boolean).join("\n\n"),
       });
     }
 
@@ -112,19 +104,11 @@ export default function AboutSection() {
         label: "МАЙСТРИНЯ",
         title: about.name || "Mary Nails",
         description:
-          about.title ||
-          "Майстриня манікюру з любовʼю до деталей.",
+          about.title || "Майстриня манікюру з любовʼю до деталей.",
       });
     }
 
-    if (about.experience) {
-      preparedCards.push({
-        id: "experience",
-        label: "ДОСВІД",
-        title: "Акуратна та уважна робота",
-        description: about.experience,
-      });
-    }
+    
 
     if (about.specialization) {
       preparedCards.push({
@@ -168,8 +152,7 @@ export default function AboutSection() {
               background: "#ffffff",
               padding: "38px 30px",
               textAlign: "center",
-              boxShadow:
-                "0 22px 60px rgba(0,0,0,0.07)",
+              boxShadow: "0 22px 60px rgba(0,0,0,0.07)",
             }}
           >
             <Loader2
@@ -220,10 +203,7 @@ export default function AboutSection() {
               }}
             >
               {cards.map((card, index) => (
-                <div
-                  key={card.id}
-                  style={{ display: "contents" }}
-                >
+                <div key={card.id} style={{ display: "contents" }}>
                   <motion.article
                     initial={{
                       opacity: 0,
@@ -250,16 +230,16 @@ export default function AboutSection() {
                     style={{
                       display: "block",
                       width: "100%",
-                      minHeight: "250px",
+                      height: "auto",
+                      minHeight: "0",
                       boxSizing: "border-box",
                       overflow: "hidden",
                       border: "none",
                       borderRadius: "34px",
                       background: "#ffffff",
-                      padding: "26px 30px 32px",
+                      padding: "24px 30px",
                       textAlign: "left",
-                      boxShadow:
-                        "0 22px 60px rgba(0,0,0,0.07)",
+                      boxShadow: "0 22px 60px rgba(0,0,0,0.07)",
                     }}
                   >
                     <p

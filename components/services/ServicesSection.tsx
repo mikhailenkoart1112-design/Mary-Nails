@@ -4,10 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
-  CalendarDays,
   Check,
   Loader2,
-  Sparkles,
   X,
 } from "lucide-react";
 
@@ -202,49 +200,8 @@ export default function ServicesSection() {
 
         <div className="pointer-events-none absolute -right-[180px] top-[600px] z-10 h-[430px] w-[430px] rounded-full bg-[#e6c9bb]/35 blur-[120px]" />
 
-        <div className="relative z-20 mx-auto w-full max-w-[980px] px-[10px] pb-24 pt-32">
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: 18,
-              filter: "blur(8px)",
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-              filter: "blur(0px)",
-            }}
-            transition={{
-              duration: 0.45,
-            }}
-            className="w-full rounded-[34px] border border-[#c99b7a]/20 bg-white/90 p-[30px] shadow-[0_22px_60px_rgba(83,55,42,0.09)] backdrop-blur-xl"
-          >
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#c99b7a]/20 bg-[#fffaf7] px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#b47e5d]">
-              <Sparkles size={15} />
-              MARY NAILS
-            </div>
-
-            <h1 className="mb-0 mt-[18px] text-[clamp(46px,10vw,72px)] font-extrabold leading-[0.96] tracking-[-0.065em] text-[#352b27]">
-              Послуги
-            </h1>
-
-            <p className="mb-0 mt-4 max-w-[650px] text-[17px] font-semibold leading-[1.7] text-[#817169]">
-              Акуратний манікюр, професійне покриття, сучасний дизайн та
-              дбайливий догляд за нігтями.
-            </p>
-
-            <button
-              type="button"
-              onClick={() => openBookingForService()}
-              className="mt-6 flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full border-none bg-[#bd8060] px-6 py-4 text-[15px] font-extrabold text-white shadow-[0_18px_40px_rgba(174,115,84,0.28)] transition hover:-translate-y-1"
-            >
-              <CalendarDays size={18} />
-              Записатися
-              <ArrowUpRight size={18} />
-            </button>
-          </motion.div>
-
-          <section className="mt-6 w-full">
+        <div className="relative z-20 mx-auto w-full max-w-[980px] px-[10px] pb-24 pt-20">
+  <section className="w-full">
             {loading ? (
               <div
                 style={{
@@ -315,7 +272,7 @@ export default function ServicesSection() {
                     color: "#77716b",
                   }}
                 >
-                  Послуги скоро зʼявляться.
+                  Послуги ще не завантажені.
                 </p>
               </div>
             ) : (
