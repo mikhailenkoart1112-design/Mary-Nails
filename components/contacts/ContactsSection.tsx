@@ -269,6 +269,7 @@ export default function ContactsSection() {
 
   return (
     <section className="relative isolate min-h-screen w-full overflow-hidden pb-24">
+      {/* MOBILE BACKGROUND */}
       <div
         className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat md:hidden"
         style={{
@@ -277,6 +278,7 @@ export default function ContactsSection() {
         }}
       />
 
+      {/* DESKTOP BACKGROUND */}
       <div
         className="pointer-events-none fixed inset-0 z-0 hidden bg-cover bg-[position:center_42%] bg-no-repeat md:block"
         style={{
@@ -285,9 +287,11 @@ export default function ContactsSection() {
         }}
       />
 
+      {/* LIGHT OVERLAY */}
       <div className="pointer-events-none fixed inset-0 z-10 bg-white/20" />
 
-      <div className="relative z-20 mx-auto w-full max-w-[430px] px-[18px] pb-20 pt-[184px] md:max-w-[760px] md:pt-40">
+      {/* MAIN CONTENT */}
+      <div className="relative z-20 mx-auto w-full max-w-[760px] px-[20px] pb-20 pt-[184px] md:px-[30px] md:pt-40">
         {loading ? (
           <StatusCard>
             <Loader2
@@ -300,7 +304,7 @@ export default function ContactsSection() {
             </p>
           </StatusCard>
         ) : error ? (
-          <div className="w-full rounded-[30px] bg-red-50 px-6 py-8 text-center shadow-[0_18px_50px_rgba(0,0,0,0.06)]">
+          <div className="w-full rounded-[34px] bg-red-50 px-6 py-8 text-center shadow-[0_22px_60px_rgba(0,0,0,0.07)]">
             <p className="m-0 text-sm font-bold text-red-500">
               {error}
             </p>
@@ -312,7 +316,14 @@ export default function ContactsSection() {
             </p>
           </StatusCard>
         ) : (
-          <div className="grid w-full gap-3">
+          <div
+  style={{
+    display: "grid",
+    width: "100%",
+    gap: "24px",
+  }}
+>
+            {/* CONTACTS INTRO CARD */}
             <motion.article
   initial={{
     opacity: 0,
@@ -394,6 +405,7 @@ export default function ContactsSection() {
   </p>
 </motion.article>
 
+            {/* PHONE */}
             {showPhone && phone && (
               <ContactCard
                 index={0}
@@ -417,6 +429,7 @@ export default function ContactsSection() {
               />
             )}
 
+            {/* INSTAGRAM */}
             {showInstagram && instagram && (
               <ContactCard
                 index={1}
@@ -429,6 +442,7 @@ export default function ContactsSection() {
               />
             )}
 
+            {/* ADDRESS */}
             {showAddress && address && (
               <ContactCard
                 index={2}
@@ -441,12 +455,13 @@ export default function ContactsSection() {
                     ? mapUrl
                     : undefined
                 }
-                external={
-                  Boolean(showMap && mapUrl)
-                }
+                external={Boolean(
+                  showMap && mapUrl
+                )}
               />
             )}
 
+            {/* MAP */}
             {showMap &&
               mapUrl &&
               (!showAddress || !address) && (
@@ -461,6 +476,7 @@ export default function ContactsSection() {
                 />
               )}
 
+            {/* WORKING HOURS */}
             {showWorkingHours &&
               workingHours && (
                 <ContactCard
@@ -472,6 +488,7 @@ export default function ContactsSection() {
                 />
               )}
 
+            {/* BOOKING */}
             {showBookingText && (
               <ContactCard
                 index={5}
@@ -499,7 +516,7 @@ function StatusCard({
   children: ReactNode;
 }) {
   return (
-    <div className="w-full rounded-[30px] bg-white/95 px-6 py-8 text-center shadow-[0_18px_50px_rgba(0,0,0,0.06)] backdrop-blur-md">
+    <div className="w-full rounded-[34px] bg-white/95 px-7 py-9 text-center shadow-[0_22px_60px_rgba(0,0,0,0.07)] backdrop-blur-md">
       {children}
     </div>
   );
@@ -515,32 +532,81 @@ function ContactCard({
   external = false,
   onClick,
 }: ContactCardProps) {
-  const cardClass =
-  "block min-h-[132px] w-full rounded-[34px] border-none bg-white px-[26px] py-[24px] text-left text-inherit no-underline shadow-[0_22px_60px_rgba(0,0,0,0.07)]";
+  const content = (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: "20px",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          width: "60px",
+          height: "60px",
+          flexShrink: 0,
+          alignItems: "center",
+          justifyContent: "center",
+          borderRadius: "999px",
+          background: "#f8eee9",
+          color: "#b47e5d",
+        }}
+      >
+        {icon}
+      </div>
 
-const content = (
-  <div className="flex min-h-[84px] items-center gap-[20px]">
-    <div className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full bg-[#f8eee9] text-[#b47e5d]">
-      {icon}
+      <div
+        style={{
+          minWidth: 0,
+          flex: 1,
+        }}
+      >
+        <p
+          style={{
+            margin: 0,
+            fontSize: "12px",
+            lineHeight: "20px",
+            fontWeight: 800,
+            textTransform: "uppercase",
+            letterSpacing: "0.18em",
+            color: "#b47e5d",
+          }}
+        >
+          {label}
+        </p>
+
+        <h2
+          style={{
+            marginTop: "8px",
+            marginBottom: 0,
+            fontSize: "22px",
+            lineHeight: "1.25",
+            fontWeight: 700,
+            letterSpacing: "-0.045em",
+            color: "#2b2826",
+            overflowWrap: "break-word",
+          }}
+        >
+          {title}
+        </h2>
+
+        {text && (
+          <div
+            style={{
+              marginTop: "7px",
+              fontSize: "14px",
+              lineHeight: "1.5",
+              color: "#77716b",
+              overflowWrap: "break-word",
+            }}
+          >
+            {text}
+          </div>
+        )}
+      </div>
     </div>
-
-    <div className="min-w-0 flex-1">
-      <p className="m-0 text-[11px] font-extrabold uppercase leading-5 tracking-[0.18em] text-[#b47e5d]">
-        {label}
-      </p>
-
-      <h2 className="mb-0 mt-[8px] break-words text-[22px] font-bold leading-[1.25] tracking-[-0.045em] text-[#2b2826]">
-        {title}
-      </h2>
-
-      {text && (
-        <div className="mt-[7px] break-words text-[14px] leading-[1.5] text-[#77716b]">
-          {text}
-        </div>
-      )}
-    </div>
-  </div>
-);
+  );
 
   const animation = {
     initial: {
@@ -567,6 +633,21 @@ const content = (
     },
   };
 
+  const cardStyle = {
+    display: "block",
+    width: "100%",
+    boxSizing: "border-box" as const,
+    overflow: "hidden",
+    border: "none",
+    borderRadius: "34px",
+    background: "rgba(255,255,255,0.96)",
+    padding: "26px 30px 32px",
+    textAlign: "left" as const,
+    boxShadow: "0 22px 60px rgba(0,0,0,0.07)",
+    backdropFilter: "blur(10px)",
+    WebkitBackdropFilter: "blur(10px)",
+  };
+
   if (href) {
     return (
       <motion.a
@@ -578,7 +659,7 @@ const content = (
             ? "noopener noreferrer"
             : undefined
         }
-        className={cardClass}
+        style={cardStyle}
       >
         {content}
       </motion.a>
@@ -591,7 +672,10 @@ const content = (
         {...animation}
         type="button"
         onClick={onClick}
-        className={`${cardClass} cursor-pointer`}
+        style={{
+          ...cardStyle,
+          cursor: "pointer",
+        }}
       >
         {content}
       </motion.button>
@@ -601,7 +685,7 @@ const content = (
   return (
     <motion.article
       {...animation}
-      className={cardClass}
+      style={cardStyle}
     >
       {content}
     </motion.article>
